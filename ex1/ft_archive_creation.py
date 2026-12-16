@@ -47,7 +47,7 @@ def main() -> None:
     data: str = get_data()
     if (data == ""):
         return
-    data = data.replace("\n", "#\n")
+    data = "\n".join(line + "#" for line in data.splitlines())
     print("\nTransform data:")
     print_file(data)
     push_data(data)
