@@ -11,9 +11,10 @@ def secure_archive(file_name: str, loot: int, arg: str) -> tuple[bool, str]:
         try:
             with open(file_name, "w") as file:
                 file.write(arg)
-                return (True, arg)
+                return (True, "Content successfully written to file")
         except (FileExistsError, FileNotFoundError, PermissionError) as error:
             return (False, str(error))
+    text = f"Error in value '{loot}': please enter a correct value 0 or 1"
     return (False, text)
 
 
@@ -27,7 +28,7 @@ def main() -> None:
     print(secure_archive("coucou.txt", 0, ""))
     print("\nUsing 'secure_archive' to write previous content to a new file:")
     print(secure_archive("coucou.txt", 1,
-                         "Content successfully written to file"))
+                         "I write in this file please !"))
 
 
 if __name__ == "__main__":
