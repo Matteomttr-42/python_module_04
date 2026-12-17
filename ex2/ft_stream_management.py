@@ -32,12 +32,13 @@ def push_data(text: str) -> None:
         if not file_name:
             print("Not saving data.")
             return
-        file: typing.IO[str] = open(file_name, 'w')
         print(f"Saving data to '{file_name}'")
+        file: typing.IO[str] = open(file_name, 'w')
         file.write(text)
     except (FileNotFoundError, PermissionError) as error:
         print(f"[STDERR] Error opening file '{file_name}': {error}",
               file=sys.stderr)
+        print("Data not saved.")
     else:
         print(f"Data saved in file '{file_name}'.")
 

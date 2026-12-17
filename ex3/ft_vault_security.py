@@ -14,7 +14,6 @@ def secure_archive(file_name: str, loot: int, arg: str) -> tuple[bool, str]:
                 return (True, "Content successfully written to file")
         except (FileExistsError, FileNotFoundError, PermissionError) as error:
             return (False, str(error))
-    text = f"Error in value '{loot}': please enter a correct value 0 or 1"
     return (False, text)
 
 
@@ -25,10 +24,10 @@ def main() -> None:
     print("\nUsing 'secure_archive' to read from an inaccessible file:")
     print(secure_archive("/etc/passwd", 0, ""))
     print("\nUsing 'secure_archive' to read from a regular file:")
-    print(secure_archive("coucou.txt", 0, ""))
+    print(secure_archive("test0.txt", 0, ""))
     print("\nUsing 'secure_archive' to write previous content to a new file:")
-    print(secure_archive("coucou.txt", 1,
-                         "I write in this file please !"))
+    print(secure_archive("test1.txt", 1,
+                         "Content is good!"))
 
 
 if __name__ == "__main__":

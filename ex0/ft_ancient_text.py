@@ -18,10 +18,10 @@ def main() -> None:
     print("=== Cyber Archives Recovery ===")
     try:
         print(f"Accessing file '{sys.argv[1]}'")
-        file: typing.IO[str] = open(sys.argv[1], 'r')
+        file: typing.IO[str] = open(sys.argv[1], "r+")
         text: str = file.read()
         print_file(text)
-    except (FileNotFoundError, PermissionError) as error:
+    except (PermissionError, FileNotFoundError) as error:
         print(f"Error opening file '{sys.argv[1]}': {error}")
     else:
         file.close()

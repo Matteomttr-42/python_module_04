@@ -12,7 +12,7 @@ def get_data() -> str:
     text: str = ""
     try:
         print(f"Accessing file '{sys.argv[1]}'")
-        file: typing.IO[str] = open(sys.argv[1], 'r')
+        file: typing.IO[str] = open(sys.argv[1], 'r+')
         text = file.read()
         print_file(text)
     except (FileNotFoundError, PermissionError) as error:
