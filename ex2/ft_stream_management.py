@@ -28,7 +28,8 @@ def get_data() -> str:
 def push_data(text: str) -> None:
     file_name: str = ""
     try:
-        file_name = input("Enter new file name (or empty): ")
+        print("Enter new file name (or empty): ", end=' ', flush=True)
+        file_name = sys.stdin.readline().strip()
         if not file_name:
             print("Not saving data.")
             return
@@ -53,6 +54,8 @@ def main() -> None:
     print("=== Cyber Archives Recovery & Preservation ===")
     data: str = get_data()
     if (data == ""):
+        print(f"[STDERR] Error read file '{sys.argv[1]}':"
+              "No data in this file.")
         return
     data = "\n".join(line + "#" for line in data.splitlines())
     print("\nTransform data:")
