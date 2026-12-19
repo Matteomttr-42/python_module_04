@@ -8,21 +8,23 @@ def print_file(text: str) -> None:
     print("\n---")
 
 
-def get_data() -> str:
+def get_data() -> tuple[bool, str]:
     text: str = ""
+    good: bool = False
     try:
         print(f"Accessing file '{sys.argv[1]}'")
         file: typing.IO[str] = open(sys.argv[1], 'r')
         text = file.read()
         print_file(text)
+        good = True
     except (FileNotFoundError, PermissionError) as error:
         print(f"[STDERR] Error opening file '{sys.argv[1]}': {error}",
               file=sys.stderr)
-        text = ""
+        good = False
     else:
         file.close()
         print(f"File '{sys.argv[1]}' closed.")
-    return text
+    return (good, text)
 
 
 def push_data(text: str) -> None:
@@ -52,15 +54,13 @@ def main() -> None:
         print("Error: too many arguments")
         return
     print("=== Cyber Archives Recovery & Preservation ===")
-    data: str = get_data()
-    if (data == ""):
-        print(f"[STDERR] Error read file '{sys.argv[1]}':"
-              "No data in this file.")
+    data: tuple[bool, str] = get_data()
+    if (data[0] == False):
         return
-    data = "\n".join(line + "#" for line in data.splitlines())
+    text: str = "\n".join(line + "#" for line in data[1].splitlines())
     print("\nTransform data:")
-    print_file(data)
-    push_data(data)
+    print_file(text)
+    push_data(text)
 
 
 if __name__ == "__main__":
