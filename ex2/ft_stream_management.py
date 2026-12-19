@@ -55,7 +55,7 @@ def main() -> None:
         return
     print("=== Cyber Archives Recovery & Preservation ===")
     data: tuple[bool, str] = get_data()
-    if (data[0] == False):
+    if (not data[0]):
         return
     text: str = "\n".join(line + "#" for line in data[1].splitlines())
     print("\nTransform data:")
